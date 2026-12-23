@@ -1,7 +1,7 @@
 # AGENTS.md — Las Chubys Frontend
 
-> Instrucciones de proyecto para opencode (Alvaro2.0) operando en `LasChubys-Front`.
-> Lee siempre `../../AGENTS.md` (reglas absolutas del workspace), `../../vault/laschubys/00-Index/INDEX.md` y `../../vault/INFRA-GLOBAL.md` antes de este archivo.
+> Instrucciones de proyecto para agentes de código que operan en `LasChubys-Front`.
+> Lee siempre `../../vault/laschubys/00-Index/INDEX.md` y `../../vault/INFRA-GLOBAL.md` antes de este archivo.
 
 ## Proyecto
 
@@ -16,12 +16,11 @@
 
 ## Agentes que operan aquí
 
-| Agente     | Rol en este proyecto                                                               |
-| ---------- | ---------------------------------------------------------------------------------- |
-| KIMI-TRIN  | Orquestador. Abre/mergea PRs, coordina QA, nunca aprueba su propio PR.             |
-| KIMI-PIXEL | Dueño del código Angular. Implementa features, corrige bugs, optimiza performance. |
-| KIMI-AURA  | Diseña shells visuales nuevos en Figma → Angular. Nunca escribe lógica de negocio. |
-| KIMI-NOVA  | QA: Playwright, Lighthouse, typecheck, build. Nunca modifica código productivo.    |
+| Agente | Rol en este proyecto                                                               |
+| ------ | ---------------------------------------------------------------------------------- |
+| KIMICO | Orquestador. Abre PRs y coordina QA; nunca aprueba ni mergea.                      |
+| worker | Dueño del código Angular. Implementa features, corrige bugs, optimiza performance. |
+| qa     | QA: Playwright, Lighthouse, typecheck, build. Nunca modifica código productivo.    |
 
 ## Stack y convenciones técnicas
 
@@ -57,30 +56,28 @@ bun run build
 rama feature (feature/LCH-N-nombre) → commits locales → build OK
 → push feature/LCH-N-nombre
 → PR feature → develop
-→ NOVA QA pass + CI verde
+→ QA pass (`qa`) + CI verde
 → Álvaro aprueba → merge a develop
 → PR develop → main
 → Álvaro aprueba → merge → deploy Dokploy
 ```
 
 - Nunca push directo a `main` ni `develop`.
-- Nunca merge a `develop` sin QA de NOVA.
+- Nunca merge a `develop` sin QA del agente `qa`.
 - Nombres de rama: `feature/LCH-N-nombre-corto`.
-- TRIN nunca aprueba su propio PR; solo Álvaro aprueba.
+- KIMICO nunca aprueba su propio PR; solo Álvaro aprueba.
 - Commits en español, descriptivos, preferiblemente conventional commits.
 
 ## Reglas de frontera
 
-- PIXEL no mergea su propio PR; Álvaro (o quien él delegue) es el único approver.
-- AURA entrega shells listos para que PIXEL integre la lógica.
-- NOVA solo reporta; si encuentra bug, crea ticket/comentario y asigna a PIXEL.
-- No instalar dependencias sin justificar y sin actualizar `bun.lockb`.
+- `worker` no mergea PRs; Álvaro (o quien él delegue) es el único approver.
+- `qa` solo reporta; los bugs los corrige `worker`.
+- No instalar dependencias sin justificar y sin actualizar `bun.lock`.
 
 ## Ritual de cierre
 
 1. Crear dump en `../../vault/laschubys/temp/YYYY-MM-DD-<AGENTE>.md`.
 2. Migrar memorias relevantes de Engram a `../../vault/laschubys/10-Log/LOG.md` o `../../vault/laschubys/20-Tech/decisions/`.
-3. Comentar ticket en Planka y mover a Done si aplica.
 
 ## Memoria del proyecto
 
